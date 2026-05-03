@@ -1,0 +1,24 @@
+positive_word(good).
+positive_word(excellent).
+positive_word(happy).
+
+negative_word(bad).
+negative_word(poor).
+negative_word(sad).
+
+sentence(s1, good).
+sentence(s2, bad).
+sentence(s3, excellent).
+
+sentiment(X, positive) :-
+    sentence(X, W),
+    positive_word(W).
+
+sentiment(X, negative) :-
+    sentence(X, W),
+    negative_word(W).
+
+//
+
+?- sentiment(s1, X).
+?- sentiment(s2, negative).

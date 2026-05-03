@@ -1,0 +1,21 @@
+fruit(apple).
+fruit(mango).
+fruit(banana).
+
+vegetable(carrot).
+vegetable(potato).
+vegetable(spinach).
+
+sweet(apple).
+sweet(mango).
+sweet(banana).
+
+leafy(spinach).
+
+type(X, fruit) :- fruit(X).
+type(X, vegetable) :- vegetable(X).
+type(X, sweet_fruit) :- fruit(X), sweet(X).
+type(X, leafy_vegetable) :- vegetable(X), leafy(X).
+
+?- type(mango, sweet_fruit).
+?- type(spinach, X).

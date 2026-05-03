@@ -1,0 +1,25 @@
+animal(lion).
+animal(tiger).
+animal(eagle).
+animal(penguin).
+
+mammal(lion).
+mammal(tiger).
+
+bird(eagle).
+bird(penguin).
+
+can_fly(eagle).
+cannot_fly(penguin).
+
+carnivore(lion).
+carnivore(tiger).
+
+type(X, flying_bird) :- bird(X), can_fly(X).
+type(X, non_flying_bird) :- bird(X), cannot_fly(X).
+type(X, carnivorous_mammal) :- mammal(X), carnivore(X).
+
+//
+
+?- type(eagle, X).
+?- type(lion, X).

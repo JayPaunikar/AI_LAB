@@ -1,0 +1,24 @@
+bird(sparrow).
+bird(eagle).
+bird(penguin).
+bird(ostrich).
+
+can_fly(sparrow).
+can_fly(eagle).
+
+cannot_fly(penguin).
+cannot_fly(ostrich).
+
+large(eagle).
+large(ostrich).
+
+small(sparrow).
+
+type(X, flying_bird) :- bird(X), can_fly(X).
+type(X, non_flying_bird) :- bird(X), cannot_fly(X).
+type(X, large_bird) :- bird(X), large(X).
+
+//
+
+?- type(penguin, X).
+?- type(eagle, large_bird).

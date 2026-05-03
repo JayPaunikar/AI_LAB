@@ -1,0 +1,33 @@
+has_skill(rahul, programming).
+has_skill(rahul, data_structures).
+has_skill(rahul, problem_solving).
+
+has_skill(neha, networking).
+has_skill(neha, security).
+
+has_skill(amit, statistics).
+has_skill(amit, data_analysis).
+
+has_skill(sneha, programming).
+has_skill(sneha, machine_learning).
+
+job(X, software_developer) :-
+    has_skill(X, programming),
+    has_skill(X, problem_solving).
+
+job(X, network_engineer) :-
+    has_skill(X, networking),
+    has_skill(X, security).
+
+job(X, data_analyst) :-
+    has_skill(X, data_analysis),
+    has_skill(X, statistics).
+
+job(X, ai_engineer) :-
+    has_skill(X, programming),
+    has_skill(X, machine_learning).
+
+//
+
+?- job(rahul, X).
+?- job(sneha, ai_engineer).

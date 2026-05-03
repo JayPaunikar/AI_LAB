@@ -1,0 +1,23 @@
+symptom(fever).
+symptom(cough).
+symptom(headache).
+symptom(fatigue).
+
+has_symptom(john, fever).
+has_symptom(john, cough).
+
+has_symptom(rita, headache).
+has_symptom(rita, fatigue).
+
+disease(X, flu) :-
+    has_symptom(X, fever),
+    has_symptom(X, cough).
+
+disease(X, migraine) :-
+    has_symptom(X, headache),
+    has_symptom(X, fatigue).
+
+//
+
+?- disease(john, X).
+?- disease(rita, migraine).

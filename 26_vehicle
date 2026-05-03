@@ -1,0 +1,24 @@
+vehicle(car).
+vehicle(bike).
+vehicle(truck).
+vehicle(bicycle).
+vehicle(bus).
+
+motorized(car).
+motorized(bike).
+motorized(truck).
+motorized(bus).
+
+non_motorized(bicycle).
+
+heavy(truck).
+heavy(bus).
+
+type(X, motor_vehicle) :- vehicle(X), motorized(X).
+type(X, non_motor_vehicle) :- vehicle(X), non_motorized(X).
+type(X, heavy_vehicle) :- vehicle(X), heavy(X).
+
+//
+
+?- type(truck, X).
+?- type(bicycle, non_motor_vehicle).
